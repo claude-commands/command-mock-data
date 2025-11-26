@@ -12,6 +12,7 @@ Analyze project types and offer to generate mock data.
 **Usage:** `/mock-data <type-or-model> [count]`
 
 **Examples:**
+
 - `/mock-data User 10` - Generate 10 mock users
 - `/mock-data Order` - Generate mock orders
 - `/mock-data --factory User` - Create factory function
@@ -19,6 +20,7 @@ Analyze project types and offer to generate mock data.
 - `/mock-data --all` - Generate mocks for all models
 
 **Workflow:**
+
 1. Find types/models in project
 2. Analyze field types and constraints
 3. Generate realistic data
@@ -35,6 +37,7 @@ Generate mock data for the specified type.
 ## Configuration
 
 Parse arguments:
+
 - **Type/Model**: Name of type or model
 - **Count**: Number of records (default: 5)
 - **Format**: --json, --factory, --seed
@@ -55,7 +58,7 @@ Parse arguments:
 
    # Zod schemas
    rg "$TYPE.*z\.(object|string|number)" --type=ts
-   ```
+   ```text
 
 2. **Parse Type Structure**
 
@@ -67,6 +70,7 @@ Parse arguments:
    - Relations to other types
 
    Example parsed structure:
+
    ```json
    {
      "name": "User",
@@ -79,7 +83,7 @@ Parse arguments:
        { "name": "role", "type": "enum", "values": ["admin", "user", "guest"] }
      ]
    }
-   ```
+   ```text
 
 3. **Generate Realistic Data**
 
@@ -118,11 +122,12 @@ Parse arguments:
 
    // Then orders referencing users
    const orders = generateOrders(10, users);
-   ```
+   ```text
 
 5. **Generate Output**
 
    ### JSON Format
+
    ```json
    {
      "users": [
@@ -144,9 +149,10 @@ Parse arguments:
        }
      ]
    }
-   ```
+   ```text
 
    ### Factory Function
+
    ```typescript
    // src/test/factories/user.factory.ts
    import { faker } from '@faker-js/faker';
@@ -164,9 +170,10 @@ Parse arguments:
 
    export const createMockUsers = (count: number): User[] =>
      Array.from({ length: count }, () => createMockUser());
-   ```
+   ```text
 
    ### Database Seed File
+
    ```typescript
    // prisma/seed.ts
    import { PrismaClient } from '@prisma/client';
@@ -205,9 +212,10 @@ Parse arguments:
    main()
      .catch(console.error)
      .finally(() => prisma.$disconnect());
-   ```
+   ```text
 
    ### Fixtures File
+
    ```typescript
    // src/test/fixtures/users.ts
    import { User } from '../../types';
@@ -226,7 +234,7 @@ Parse arguments:
 
    export const mockAdmin = mockUsers[0];
    export const mockRegularUser = mockUsers.find(u => u.role === 'user');
-   ```
+   ```text
 
 6. **Generate Related Data**
 
@@ -252,7 +260,7 @@ Parse arguments:
    | id | orderId | productId | quantity |
    |----|---------|-----------|----------|
    | i1 | o1 | p1 | 2 |
-   ```
+   ```text
 
 7. **Output Summary**
 
@@ -284,7 +292,7 @@ Parse arguments:
 
    // With overrides
    const admin = createMockUser({ role: 'admin' });
-   ```
+   ```text
 
    ## Sample Data
 
@@ -294,8 +302,9 @@ Parse arguments:
      "email": "alice.smith@example.com",
      "name": "Alice Smith"
    }
-   ```
-   ```
+   ```text
+
+   ```text
 
 ## Output Formats
 

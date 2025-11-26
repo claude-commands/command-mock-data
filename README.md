@@ -14,7 +14,7 @@ ln -s <clone-path>/command-mock-data/mock-data.md ~/.claude/commands/mock-data.m
 
 ## Usage
 
-```
+```text
 /mock-data User 10           # Generate 10 mock users
 /mock-data Order             # Generate mock orders
 /mock-data --factory User    # Create factory function
@@ -33,6 +33,7 @@ ln -s <clone-path>/command-mock-data/mock-data.md ~/.claude/commands/mock-data.m
 ## Output Formats
 
 ### JSON Fixtures
+
 ```json
 {
   "users": [
@@ -42,6 +43,7 @@ ln -s <clone-path>/command-mock-data/mock-data.md ~/.claude/commands/mock-data.m
 ```
 
 ### Factory Function
+
 ```typescript
 export const createMockUser = (overrides = {}) => ({
   id: faker.string.uuid(),
@@ -51,6 +53,7 @@ export const createMockUser = (overrides = {}) => ({
 ```
 
 ### Database Seed
+
 ```typescript
 await prisma.user.createMany({ data: users });
 ```
@@ -59,12 +62,12 @@ await prisma.user.createMany({ data: users });
 
 | Type | Generated Example |
 |------|-------------------|
-| email | alice@example.com |
+| email | <alice@example.com> |
 | name | Alice Smith |
 | uuid | 550e8400-e29b... |
 | date | 2025-01-15T10:30:00Z |
 | phone | +1-555-123-4567 |
-| url | https://example.com |
+| url | <https://example.com> |
 
 ## Requirements
 
